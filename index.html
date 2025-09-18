@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora Simplex (Big-M) — Interactiva</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Calculadora Simplex (Big-M)</h1>
+    <p class="lead">Resuelve problemas de Programación Lineal — Maximizar / Minimizar — Soporta ≤, ≥, =</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Configuración del problema</h2>
+
+      <div class="row">
+        <label>Tipo:
+          <select id="opt-type">
+            <option value="max">Maximizar</option>
+            <option value="min">Minimizar</option>
+          </select>
+        </label>
+
+        <label>Variables:
+          <input id="num-vars" type="number" min="1" max="8" value="2" />
+        </label>
+
+        <label>Restricciones:
+          <input id="num-cons" type="number" min="1" max="10" value="3" />
+        </label>
+
+        <button id="generate">Generar formulario</button>
+        <button id="clearForm" class="muted">Limpiar</button>
+      </div>
+
+      <form id="lp-form" class="lp-form" onsubmit="return false;">
+        <fieldset>
+          <legend>Función objetivo</legend>
+          <div id="objective-row" class="coeff-row"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Restricciones</legend>
+          <div id="constraints-area"></div>
+        </fieldset>
+
+        <div class="controls">
+          <button id="solve" class="primary">Resolver</button>
+          <button id="export" class="muted">Exportar JSON</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel results">
+      <h2>Resultados</h2>
+      <div id="summary"></div>
+      <div id="tableaux"></div>
+    </section>
+
+    <aside class="panel manual">
+      <h2>Manual rápido</h2>
+      <ol>
+        <li>Escoge Maximizar o Minimizar.</li>
+        <li>Indica la cantidad de variables (x₁, x₂, ...) y restricciones.</li>
+        <li>Rellena la función objetivo: coeficientes para cada variable.</li>
+        <li>Rellena cada restricción con coeficientes, tipo (≤, ≥, =) y término independiente (b).</li>
+        <li>Pulsa <strong>Resolver</strong>. Verás las tablas simplex iteración a iteración y el resultado final.</li>
+      </ol>
+      <h3>Interpretación</h3>
+      <p>
+        - Cada tabla muestra la base actual, las columnas de variables (originales, slack, surplus y artificial) y la fila de la función objetivo (z).
+        - Si se detecta <strong>no acotado</strong> (unbounded) o <strong>no factible</strong>, se mostrará la advertencia.
+        - Si hay costos reducidos exactamente cero en no básicas al finalizar, te advertimos de la <em>posible multiplicidad de soluciones</em>.
+      </p>
+      <p class="small">Nota: problemas con muchos ≥ o = pueden requerir precisión numérica; Big-M se usa aquí para simplificar la fase I/II.</p>
+    </aside>
+  </main>
+
+  <footer>
+    <small>Desarrollado con JS — Método Simplex (Big-M). Ajusta M en script.js si lo necesitas.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
